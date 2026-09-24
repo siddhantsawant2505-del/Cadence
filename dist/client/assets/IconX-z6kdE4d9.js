@@ -1,0 +1,1 @@
+import{f as o}from"./index-CELThwWU.js";const t=[["path",{d:"M12 5l0 14",key:"svg-0"}],["path",{d:"M5 12l14 0",key:"svg-1"}]],n=o("outline","plus","Plus",t);const s=[["path",{d:"M18 6l-12 12",key:"svg-0"}],["path",{d:"M6 6l12 12",key:"svg-1"}]],a=o("outline","x","X",s);export{n as I,a};
