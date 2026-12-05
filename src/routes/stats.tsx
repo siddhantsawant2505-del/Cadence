@@ -1,20 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
 import { addDays, format, startOfWeek } from "date-fns";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  CartesianGrid,
-} from "recharts";
 import { PageShell } from "@/components/layout/PageShell";
+import { useHydrated } from "@/hooks/useHydrated";
 import { useStore, todayKey, isHabitDone } from "@/lib/store";
 import { calculateStreak } from "@/lib/streaks";
 import { generateInsights } from "@/lib/insights";
 import type { Habit } from "@/types";
+
+const WeeklyBarChart = lazy(() => import("@/components/WeeklyBarChart"));
 
 export const Route = createFileRoute("/stats")({
   head: () => ({
@@ -65,6 +59,7 @@ function StatsPage() {
 }
 
 function SingleHabitView({ habit }: { habit: Habit }) {
+  const hydrated = useHydrated();
   const logs = useStore((s) => s.logs);
   const { current, best } = calculateStreak(habit, logs);
 
@@ -194,36 +189,13 @@ function SingleHabitView({ habit }: { habit: Habit }) {
       <section className="rounded-2xl border border-border bg-surface p-5 md:p-6">
         <h2 className="font-serif text-2xl text-cream mb-4">Last 8 weeks</h2>
         <div className="h-56">
-          <ResponsiveContainer>
-            <BarChart data={weekly} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="rgba(255,255,255,0.04)" vertical={false} />
-              <XAxis
-                dataKey="label"
-                stroke="rgba(245,243,238,0.4)"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                stroke="rgba(245,243,238,0.4)"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-                allowDecimals={false}
-              />
-              <Tooltip
-                cursor={{ fill: "rgba(255,255,255,0.04)" }}
-                contentStyle={{
-                  backgroundColor: "var(--color-surface-2)",
-                  border: "1px solid var(--color-border)",
-                  borderRadius: 8,
-                  fontSize: 12,
-                }}
-                labelStyle={{ color: "var(--color-cream)" }}
-              />
-              <Bar dataKey="count" fill={habit.color} radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          {hydrated ? (
+            <Suspense fallback={<div className="h-full w-full rounded-lg bg-surface-2/40 animate-pulse" />}>
+              <WeeklyBarChart data={weekly} color={habit.color} />
+            </Suspense>
+          ) : (
+            <div className="h-full w-full rounded-lg bg-surface-2/40 animate-pulse" />
+          )}
         </div>
       </section>
 

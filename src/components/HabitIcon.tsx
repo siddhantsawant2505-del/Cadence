@@ -1,27 +1,25 @@
-import {
-  IconBarbell,
-  IconCode,
-  IconBook,
-  IconSalad,
-  IconMoon,
-  IconBriefcase,
-  IconRun,
-  IconBrain,
-  IconCoffee,
-  IconMusic,
-  IconPencil,
-  IconHeart,
-  IconDroplet,
-  IconLeaf,
-  IconSun,
-  IconTarget,
-  IconFlame,
-  IconYoga,
-  IconBike,
-  IconWalk,
-  IconCircle,
-  type Icon as TablerIcon,
-} from "@tabler/icons-react";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
+import IconBarbell from "@tabler/icons-react/dist/esm/icons/IconBarbell.mjs";
+import IconCode from "@tabler/icons-react/dist/esm/icons/IconCode.mjs";
+import IconBook from "@tabler/icons-react/dist/esm/icons/IconBook.mjs";
+import IconSalad from "@tabler/icons-react/dist/esm/icons/IconSalad.mjs";
+import IconMoon from "@tabler/icons-react/dist/esm/icons/IconMoon.mjs";
+import IconBriefcase from "@tabler/icons-react/dist/esm/icons/IconBriefcase.mjs";
+import IconRun from "@tabler/icons-react/dist/esm/icons/IconRun.mjs";
+import IconBrain from "@tabler/icons-react/dist/esm/icons/IconBrain.mjs";
+import IconCoffee from "@tabler/icons-react/dist/esm/icons/IconCoffee.mjs";
+import IconMusic from "@tabler/icons-react/dist/esm/icons/IconMusic.mjs";
+import IconPencil from "@tabler/icons-react/dist/esm/icons/IconPencil.mjs";
+import IconHeart from "@tabler/icons-react/dist/esm/icons/IconHeart.mjs";
+import IconDroplet from "@tabler/icons-react/dist/esm/icons/IconDroplet.mjs";
+import IconLeaf from "@tabler/icons-react/dist/esm/icons/IconLeaf.mjs";
+import IconSun from "@tabler/icons-react/dist/esm/icons/IconSun.mjs";
+import IconTarget from "@tabler/icons-react/dist/esm/icons/IconTarget.mjs";
+import IconFlame from "@tabler/icons-react/dist/esm/icons/IconFlame.mjs";
+import IconYoga from "@tabler/icons-react/dist/esm/icons/IconYoga.mjs";
+import IconBike from "@tabler/icons-react/dist/esm/icons/IconBike.mjs";
+import IconWalk from "@tabler/icons-react/dist/esm/icons/IconWalk.mjs";
+import IconCircle from "@tabler/icons-react/dist/esm/icons/IconCircle.mjs";
 
 const MAP: Record<string, TablerIcon> = {
   barbell: IconBarbell,

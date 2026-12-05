@@ -1,19 +1,17 @@
 import { useState, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  IconX,
-  IconPlus,
-  IconTrash,
-  IconRun,
-  IconBarbell,
-  IconBike,
-  IconSwimming,
-  IconMountain,
-  IconTrophy,
-  IconYoga,
-  IconWalk,
-  IconFlame,
-} from "@tabler/icons-react";
+import IconX from "@tabler/icons-react/dist/esm/icons/IconX.mjs";
+import IconPlus from "@tabler/icons-react/dist/esm/icons/IconPlus.mjs";
+import IconTrash from "@tabler/icons-react/dist/esm/icons/IconTrash.mjs";
+import IconRun from "@tabler/icons-react/dist/esm/icons/IconRun.mjs";
+import IconBarbell from "@tabler/icons-react/dist/esm/icons/IconBarbell.mjs";
+import IconBike from "@tabler/icons-react/dist/esm/icons/IconBike.mjs";
+import IconSwimming from "@tabler/icons-react/dist/esm/icons/IconSwimming.mjs";
+import IconMountain from "@tabler/icons-react/dist/esm/icons/IconMountain.mjs";
+import IconTrophy from "@tabler/icons-react/dist/esm/icons/IconTrophy.mjs";
+import IconYoga from "@tabler/icons-react/dist/esm/icons/IconYoga.mjs";
+import IconWalk from "@tabler/icons-react/dist/esm/icons/IconWalk.mjs";
+import IconFlame from "@tabler/icons-react/dist/esm/icons/IconFlame.mjs";
 import { useStore, todayKey } from "@/lib/store";
 import type { Habit } from "@/types";
 

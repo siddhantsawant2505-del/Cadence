@@ -1,14 +1,12 @@
 import { useMemo } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import {
-  IconHome,
-  IconCalendar,
-  IconChartBar,
-  IconTarget,
-  IconSparkles,
-  IconSettings,
-  IconFlame,
-} from "@tabler/icons-react";
+import IconHome from "@tabler/icons-react/dist/esm/icons/IconHome.mjs";
+import IconCalendar from "@tabler/icons-react/dist/esm/icons/IconCalendar.mjs";
+import IconChartBar from "@tabler/icons-react/dist/esm/icons/IconChartBar.mjs";
+import IconTarget from "@tabler/icons-react/dist/esm/icons/IconTarget.mjs";
+import IconSparkles from "@tabler/icons-react/dist/esm/icons/IconSparkles.mjs";
+import IconSettings from "@tabler/icons-react/dist/esm/icons/IconSettings.mjs";
+import IconFlame from "@tabler/icons-react/dist/esm/icons/IconFlame.mjs";
 import { useStore, todayKey, isHabitDone } from "@/lib/store";
 import { useHydrated } from "@/hooks/useHydrated";
 
